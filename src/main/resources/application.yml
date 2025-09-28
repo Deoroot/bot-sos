@@ -1,30 +1,26 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:botsos;MODE=MSSQLServer;DB_CLOSE_DELAY=-1
-    username: sa
-    password:
+    url: jdbc:sqlserver://<HOST_SQL>:1433;databaseName=botsos;encrypt=true;trustServerCertificate=true
+    username: botsos_user
+    password: <TU_PASSWORD>
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     hibernate:
       ddl-auto: validate
     open-in-view: false
     properties:
+      hibernate.dialect: org.hibernate.dialect.SQLServerDialect
       hibernate.jdbc.time_zone: UTC
-  jackson:
-    time-zone: UTC
-    serialization:
-      WRITE_DATES_AS_TIMESTAMPS: false
-  h2:
-    console:
-      enabled: true
-      path: /h2
   flyway:
     enabled: true
     locations: classpath:db/migration
+    # si la BD ya existe sin la tabla de historial de Flyway:
+    # baseline-on-migrate: true
+    # baseline-version: 0
   servlet:
     multipart:
       max-file-size: 100MB
       max-request-size: 200MB
-      # resolve-lazily: true   # opcional, solo si te hiciera falta diferir el parseo
 
 server:
   port: 8081
@@ -41,6 +37,12 @@ app:
     clock-skew-seconds: 120
   page:
     default-limit: 200
+  whatsapp:
+    verify-token: "BOTSOS_VERIFY_785426"         # el mismo que configuras en Meta
+    app-secret: "1f3b2e4fc89384f65fbdfbcb5c8523ac"                      # para validar X-Hub-Signature-256
+    access-token: "EAAaZAFC93WYQBPkJhOcQZBI8OiuWeyxZAZCZB5oNFS1XcpyZBwi0ZBIrWJMCnZC9ZBNcuSOvOstxdOpKF6xN0DS53foflLZAwcvck3xoNhYTZAEVSfUELD2ASvRZCsKfXFhnZCoH9MZBST7Vvi40kkpgAuNPvP58yGLaOZBqhS0qCgj1FiIcjmYC6o4vwnpA0CTEWeLYzuTiAZDZD"                  # token de sistema (permanente) o de página
+    phone-number-id: "799802759885081"               # phone_number_id de tu número
+    graph-base: "https://graph.facebook.com/v23.0"
 
 logging:
   level:

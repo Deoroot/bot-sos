@@ -31,9 +31,11 @@ public class HmacAuthFilter extends OncePerRequestFilter {
 }
 
   @Override
-  protected boolean shouldNotFilter(HttpServletRequest req) {
+  protected boolean shouldNotFilter(HttpServletRequest req){
     String p = req.getRequestURI();
-    return p.startsWith("/h2") || p.startsWith("/actuator/health");
+    return p.startsWith("/h2")
+        || p.startsWith("/actuator/health")
+        || p.equals("/webhook/whatsapp");   // <- Meta no manda tus headers HMAC
   }
 
   @Override
