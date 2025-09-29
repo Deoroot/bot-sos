@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:sqlserver://<HOST_SQL>:1433;databaseName=botsos;encrypt=true;trustServerCertificate=true
+    url: jdbc:sqlserver://localhost:1433;databaseName=botsos;encrypt=true;trustServerCertificate=true
     username: botsos_user
-    password: <TU_PASSWORD>
+    password: freeS(ale27
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     hibernate:
@@ -27,7 +27,7 @@ server:
 
 app:
   storage:
-    base-path: "C:/botsos/storage"
+    base-path: "/opt/botsos/storage"
     public-prefix: /uploads/
   security:
     # Si usas clientes en BD (tabla api_client), estas claves NO se usan.

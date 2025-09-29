@@ -27,14 +27,14 @@ public class BotMenuService {
   }
 
   public List<Option> getOptions(String menuCode, String stepCode) {
-    String sql = """
-      SELECT o.codigo, o.etiqueta, o.payload_valor
-      FROM bot_option o
-      JOIN bot_step s ON s.id = o.step_id
-      JOIN bot_menu m ON m.id = s.menu_id
-      WHERE m.codigo = ? AND s.codigo = ? AND o.activo = TRUE
-      ORDER BY o.orden
-      """;
+	    String sql = """
+	      SELECT o.codigo, o.etiqueta, o.payload_valor
+	      FROM bot_option o
+	      JOIN bot_step s ON s.id = o.step_id
+	      JOIN bot_menu m ON m.id = s.menu_id
+	      WHERE m.codigo = ? AND s.codigo = ? AND o.activo = 1
+	      ORDER BY o.orden
+	      """;
     return jdbc.query(sql, (rs, i) -> new Option(
         rs.getString("codigo"),
         rs.getString("etiqueta"),

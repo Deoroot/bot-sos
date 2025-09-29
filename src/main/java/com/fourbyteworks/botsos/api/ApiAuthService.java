@@ -14,11 +14,10 @@ import com.fourbyteworks.botsos.domain.ApiAccessLogRepo;
 import com.fourbyteworks.botsos.domain.ApiClientRepo;
 
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.RequiredArgsConstructor;
 
 
 @Service
-@RequiredArgsConstructor
+
 public class ApiAuthService {
   private final ApiClientRepo clients;
   private final ApiAccessLogRepo logs;

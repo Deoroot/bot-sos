@@ -10,8 +10,8 @@
 	</parent>
 	<groupId>com.4byteworks</groupId>
 	<artifactId>bot-sos</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<packaging>war</packaging>
+	<version>0.2.1</version>
+	<packaging>jar</packaging>
 	<name>bot-sos</name>
 	<description>Bot para SOS ciudadano</description>
 	<url/>
